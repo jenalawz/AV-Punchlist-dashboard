@@ -1,0 +1,818 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary)}
+:root{--ac:#185FA5;--ac-bg:#E6F1FB;--ac-txt:#0C447C}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.btn{padding:6px 14px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:var(--font-sans);transition:background .15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn.p:hover{opacity:.9}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.g{border-color:transparent;color:var(--color-text-secondary)}
+.btn.g:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+#root{min-height:660px;display:flex;flex-direction:column}
+.view{display:none;flex-direction:column;flex:1}
+.view.active{display:flex}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);flex-shrink:0}
+.logo{font-size:15px;font-weight:500;letter-spacing:-.3px}
+.logo span{color:var(--ac)}
+.bdg{background:var(--ac-bg);color:var(--ac-txt);font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px}
+.ntabs{display:flex;gap:2px}
+.ntab{padding:5px 12px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;color:var(--color-text-secondary);border:none;background:transparent;font-family:var(--font-sans)}
+.ntab:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.ntab.on{background:var(--ac-bg);color:var(--ac-txt);font-weight:500}
+.dash-body{display:flex;flex:1;overflow:hidden}
+.sb{width:200px;border-right:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);padding:12px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.sbl{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+.sb select,.sb input[type=text]{width:100%;padding:5px 7px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;font-family:var(--font-sans)}
+.sr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.sc{background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:7px 8px;border:0.5px solid var(--color-border-tertiary)}
+.sc .n{font-size:17px;font-weight:500;line-height:1}
+.sc .l{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.sn .n{color:#185FA5}.so .n{color:#BA7517}.srtt .n{color:#534AB7}
+.sfr .n{color:#A32D2D}.scls .n{color:#3B6D11}.stot .n{color:var(--color-text-primary)}
+.ca{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:0.5px solid var(--color-border-tertiary);flex-shrink:0}
+.tbar input{flex:1;padding:5px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;font-family:var(--font-sans)}
+.tw{flex:1;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+thead tr{background:var(--color-background-secondary);position:sticky;top:0;z-index:2}
+th{padding:6px 7px;text-align:left;font-weight:500;font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;white-space:nowrap;user-select:none;overflow:hidden}
+th:hover{color:var(--color-text-primary)}
+th .sa::before{content:'▲';font-size:9px;opacity:.3;margin-left:3px}
+th.asc .sa::before{opacity:1;color:var(--ac)}
+th.desc .sa::before{content:'▼';opacity:1;color:var(--ac)}
+td{padding:5px 7px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:hover td{background:var(--color-background-secondary)}
+tr.ed td{background:var(--ac-bg);overflow:visible;white-space:normal}
+.idt{font-family:var(--font-mono);font-size:10px;color:var(--color-text-secondary)}
+.pill{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;white-space:nowrap}
+.pn{background:#E6F1FB;color:#0C447C}.po{background:#FAEEDA;color:#633806}
+.pr{background:#EEEDFE;color:#3C3489}.pf{background:#FCEBEB;color:#501313}
+.pc{background:#EAF3DE;color:#27500A}.pa{background:#F1EFE8;color:#444441}
+.ii{width:100%;padding:3px 5px;border:0.5px solid var(--ac);border-radius:4px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:11px;font-family:var(--font-sans)}
+.ab{background:transparent;border:none;cursor:pointer;padding:2px 5px;border-radius:4px;font-size:12px;color:var(--color-text-secondary)}
+.ab:hover{background:var(--color-background-tertiary);color:var(--color-text-primary)}
+.mt{text-align:center;padding:30px;color:var(--color-text-tertiary)}
+
+.fv{flex:1;overflow-y:auto;background:var(--color-background-secondary);padding:28px 0}
+.fc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);max-width:560px;margin:0 auto;overflow:hidden}
+.fch{padding:18px 24px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.fct{font-size:16px;font-weight:500;margin-bottom:3px}
+.fcs{font-size:12px;color:var(--color-text-secondary)}
+.who-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.who-left{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary)}
+.av{width:24px;height:24px;border-radius:50%;background:var(--ac-bg);color:var(--ac-txt);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.ftabs{display:flex;padding:0 24px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ftab{padding:9px 12px;font-size:12px;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-.5px}
+.ftab.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:500}
+.fsec{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+
+.field-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;display:flex;flex-direction:column;gap:5px;transition:border-color .15s}
+.field-box:focus-within{border-color:var(--ac)}
+.field-box label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px}
+.field-box input,.field-box select,.field-box textarea{border:none;background:transparent;color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);padding:0;width:100%;outline:none}
+.field-box textarea{resize:vertical;min-height:60px}
+.field-box input::placeholder,.field-box textarea::placeholder{color:var(--color-text-tertiary)}
+.field-box.af-box{background:var(--color-background-secondary)}
+.field-box.af-box input{color:var(--color-text-secondary);font-style:italic}
+.field-hint{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req{color:#A32D2D;margin-left:2px}
+
+.suc{background:#EAF3DE;border:0.5px solid #3B6D11;border-radius:var(--border-radius-md);padding:12px 16px;font-size:13px;color:#27500A;display:none;align-items:center;gap:10px;margin:0 24px 16px}
+.suc.on{display:flex}
+.ff{padding:14px 24px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center}
+
+.notif-box{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;font-size:12px}
+.notif-col{padding:10px 12px;background:var(--color-background-secondary)}
+.notif-col:first-child{border-right:0.5px solid var(--color-border-tertiary)}
+.notif-col .nc-lbl{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.notif-col .nc-val{color:var(--color-text-primary);font-weight:500;font-size:12px}
+.notif-col .nc-em{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.cb-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.cb-list label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;cursor:pointer}
+
+.ml{display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.38);padding:20px;min-height:500px}
+.ml.on{display:flex}
+.mo{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);width:100%;max-width:460px;margin:auto;display:flex;flex-direction:column}
+.mh{padding:18px 20px 14px}
+.mttl{font-size:15px;font-weight:500;margin-bottom:4px}
+.msub{font-size:12px;color:var(--color-text-secondary)}
+.mb{padding:0 20px 16px;display:flex;flex-direction:column;gap:10px}
+.mf{padding:12px 20px;border-top:0.5px solid var(--color-border-tertiary);display:flex;justify-content:flex-end;gap:8px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wb2{padding:9px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);cursor:pointer;text-align:left;font-family:var(--font-sans)}
+.wb2:hover{border-color:var(--ac);background:var(--ac-bg)}
+.wb2 .wn{font-size:13px;color:var(--color-text-primary);font-weight:500;display:block}
+.wb2 .we{font-size:10px;color:var(--color-text-secondary);display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb2:hover .wn,.wb2:hover .we{color:var(--ac-txt)}
+.ar{display:flex;align-items:center;gap:10px;padding:8px 11px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary)}
+.art{flex:1;font-size:12px}
+.art .trg{font-weight:500}
+.art .det{font-size:10px;color:var(--color-text-secondary);margin-top:1px}
+.tgl{width:32px;height:18px;background:var(--color-border-secondary);border-radius:20px;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
+.tgl.on{background:var(--ac)}
+.tk{width:14px;height:14px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .18s}
+.tgl.on .tk{left:16px}
+.ntg{font-size:10px;padding:1px 6px;border-radius:12px;background:var(--ac-bg);color:var(--ac-txt);font-weight:500;white-space:nowrap}
+</style>
+<h2 class="sr-only">PunchTrack — punchlist dashboard with boxed form fields, persistent logger identity, and no assigned-to field</h2>
+
+<div id="root">
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="logo">Punch<span>Track</span></div>
+    <div class="bdg" id="badge">0 items</div>
+  </div>
+  <div class="ntabs">
+    <button class="ntab on" id="nav-dash" onclick="switchView('dash')">Dashboard</button>
+    <button class="ntab" id="nav-form" onclick="switchView('form')">Submit Item</button>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn g sm" onclick="openAutoModal()">Automations</button>
+    <button class="btn p sm" id="dash-new-btn" onclick="openNewItemModal()">+ New Item</button>
+  </div>
+</div>
+
+<div class="view active" id="view-dash">
+  <div class="dash-body">
+    <div class="sb">
+      <div class="sr">
+        <div class="sc sn"><div class="n" id="cnt-new">0</div><div class="l">New</div></div>
+        <div class="sc so"><div class="n" id="cnt-open">0</div><div class="l">Open</div></div>
+        <div class="sc srtt"><div class="n" id="cnt-rtt">0</div><div class="l">Ready</div></div>
+        <div class="sc sfr"><div class="n" id="cnt-fr">0</div><div class="l">Failed</div></div>
+        <div class="sc scls"><div class="n" id="cnt-cls">0</div><div class="l">Closed</div></div>
+        <div class="sc stot"><div class="n" id="cnt-tot">0</div><div class="l">Total</div></div>
+      </div>
+      <div><span class="sbl">Status</span>
+        <select id="f-status" onchange="applyFilters()">
+          <option value="">All statuses</option>
+          <option>New</option><option>Open</option><option>Ready to Test</option>
+          <option>Failed Retest</option><option>Closed</option><option>Archived</option>
+        </select>
+      </div>
+      <div><span class="sbl">Programmer</span>
+        <select id="f-prog" onchange="applyFilters()">
+          <option value="">All</option>
+          <option>Keith Cattanach</option><option>Quentin Hall</option><option>Sean Bucklin</option>
+          <option>Brad Cutler</option><option>Rajya Kolluri</option><option>RPM</option>
+        </select>
+      </div>
+      <div><span class="sbl">Logged By</span>
+        <select id="f-logged" onchange="applyFilters()"><option value="">All</option></select>
+      </div>
+      <div><span class="sbl">Job / Room</span>
+        <input type="text" id="f-job" placeholder="Search..." oninput="applyFilters()">
+      </div>
+    </div>
+    <div class="ca">
+      <div class="tbar">
+        <input type="text" id="f-search" placeholder="Search all fields..." oninput="applyFilters()">
+        <button class="btn sm" onclick="exportCSV()">Export CSV</button>
+      </div>
+      <div class="tw">
+        <table>
+          <colgroup>
+            <col style="width:76px"><col style="width:90px"><col style="width:115px"><col style="width:90px">
+            <col style="width:110px"><col style="width:110px"><col style="width:115px"><col style="width:68px"><col style="width:70px">
+          </colgroup>
+          <thead><tr>
+            <th onclick="sortBy('id')" id="th-id">ID <span class="sa"></span></th>
+            <th onclick="sortBy('jobNum')" id="th-jobNum">Job # <span class="sa"></span></th>
+            <th onclick="sortBy('jobName')" id="th-jobName">Job Name <span class="sa"></span></th>
+            <th onclick="sortBy('room')" id="th-room">Room <span class="sa"></span></th>
+            <th onclick="sortBy('programmer')" id="th-programmer">Programmer <span class="sa"></span></th>
+            <th onclick="sortBy('loggedBy')" id="th-loggedBy">Logged By <span class="sa"></span></th>
+            <th onclick="sortBy('status')" id="th-status">Status <span class="sa"></span></th>
+            <th onclick="sortBy('due')" id="th-due">Due <span class="sa"></span></th>
+            <th style="cursor:default">Actions</th>
+          </tr></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-form">
+  <div class="fv">
+    <div class="fc">
+      <div class="fch">
+        <div class="fct">Submit a Punchlist Item</div>
+        <div class="fcs">Notifications go to the programmer and the person who logged the item.</div>
+      </div>
+      <div class="who-bar">
+        <div class="who-left">
+          <div class="av" id="form-av">?</div>
+          <div>
+            <div style="font-size:12px">Logging as <strong id="form-who-name" style="color:var(--color-text-primary);font-weight:500">—</strong></div>
+            <div id="form-who-email" style="font-size:10px;color:var(--color-text-tertiary)"></div>
+          </div>
+        </div>
+        <button class="btn g sm" onclick="promptWho('form')">Change</button>
+      </div>
+      <div class="ftabs">
+        <div class="ftab on" id="ft-details" onclick="switchFTab('details')">Details</div>
+        <div class="ftab" id="ft-behavior" onclick="switchFTab('behavior')">Behavior</div>
+        <div class="ftab" id="ft-notify" onclick="switchFTab('notify')">Notify</div>
+      </div>
+      <div class="suc" id="form-suc">
+        <span style="font-size:16px;font-weight:500;color:#3B6D11">✔</span>
+        <div>Item <strong id="form-suc-id"></strong> submitted. Form cleared for next entry.</div>
+      </div>
+
+      <div id="fs-details" class="fsec">
+        <div class="fgr">
+          <div class="field-box">
+            <label>Job Number<span class="req">*</span></label>
+            <input id="sf-jobNum" placeholder="JOB-2024-001">
+          </div>
+          <div class="field-box">
+            <label>Job Name<span class="req">*</span></label>
+            <input id="sf-jobName" placeholder="Project name">
+          </div>
+        </div>
+        <div class="fgr">
+          <div class="field-box">
+            <label>Room Name</label>
+            <input id="sf-room" placeholder="Room or area">
+          </div>
+          <div class="field-box">
+            <label>Status</label>
+            <select id="sf-status">
+              <option>New</option><option>Open</option><option>Ready to Test</option>
+              <option>Failed Retest</option><option>Closed</option><option>Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgr">
+          <div class="field-box">
+            <label>Programmer<span class="req">*</span></label>
+            <select id="sf-programmer" onchange="onProgChange()">
+              <option value="">— Select —</option>
+              <option>Keith Cattanach</option><option>Quentin Hall</option><option>Sean Bucklin</option>
+              <option>Brad Cutler</option><option>Rajya Kolluri</option><option>RPM</option>
+            </select>
+          </div>
+          <div class="field-box af-box" id="sf-progEmail-box">
+            <label>Programmer Email</label>
+            <input id="sf-progEmail" placeholder="Auto-filled on selection" readonly>
+            <div class="field-hint" id="sf-progEmail-hint"></div>
+          </div>
+        </div>
+        <div class="field-box">
+          <label>Due Date</label>
+          <input id="sf-due" type="date">
+        </div>
+        <div class="field-box">
+          <label>Description</label>
+          <textarea id="sf-desc" placeholder="Describe the issue..."></textarea>
+        </div>
+        <div class="field-box">
+          <label>Link</label>
+          <input id="sf-link" placeholder="https://...">
+        </div>
+      </div>
+
+      <div id="fs-behavior" class="fsec" style="display:none">
+        <div class="field-box">
+          <label>Expected Behavior</label>
+          <textarea id="sf-expected" style="min-height:80px" placeholder="What should happen?"></textarea>
+        </div>
+        <div class="field-box">
+          <label>Actual Behavior</label>
+          <textarea id="sf-actual" style="min-height:80px" placeholder="What actually happens?"></textarea>
+        </div>
+        <div class="field-box">
+          <label>Repro Steps</label>
+          <textarea id="sf-repro" style="min-height:90px" placeholder="Steps to reproduce..."></textarea>
+        </div>
+      </div>
+
+      <div id="fs-notify" class="fsec" style="display:none">
+        <div style="font-size:12px;color:var(--color-text-secondary)">Notifications are sent to two people on status changes:</div>
+        <div class="notif-box">
+          <div class="notif-col">
+            <div class="nc-lbl">Programmer</div>
+            <div class="nc-val" id="fn-prog-name">—</div>
+            <div class="nc-em" id="fn-prog-email">Select a programmer first</div>
+          </div>
+          <div class="notif-col">
+            <div class="nc-lbl">Logged By</div>
+            <div class="nc-val" id="fn-logger-name">—</div>
+            <div class="nc-em" id="fn-logger-email">Select your identity above</div>
+          </div>
+        </div>
+        <div class="field-box">
+          <label>Notify Programmer when status changes to</label>
+          <div class="cb-list" id="sf-pn">
+            <label><input type="checkbox" value="Ready to Test" checked> Ready to Test</label>
+            <label><input type="checkbox" value="Failed Retest" checked> Failed Retest</label>
+            <label><input type="checkbox" value="Closed"> Closed</label>
+          </div>
+        </div>
+        <div class="field-box">
+          <label>Notify Logger when status changes to</label>
+          <div class="cb-list" id="sf-ln">
+            <label><input type="checkbox" value="Ready to Test" checked> Ready to Test</label>
+            <label><input type="checkbox" value="Failed Retest" checked> Failed Retest</label>
+            <label><input type="checkbox" value="Closed" checked> Closed</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ff">
+        <button class="btn sm" onclick="clearSF()">Clear form</button>
+        <button class="btn p" onclick="submitSF()">Submit Item</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="modal-layer" class="ml"><div class="mo" id="modal-inner"></div></div>
+<div id="auto-layer" class="ml"><div class="mo" id="auto-inner" style="max-width:460px"></div></div>
+
+<script>
+const PROGS=[
+  {name:'Keith Cattanach',email:'Kcattanach@red-thread.com'},
+  {name:'Quentin Hall',email:'QHall@red-thread.com'},
+  {name:'Sean Bucklin',email:'sbucklin@red-thread.com'},
+  {name:'Brad Cutler',email:'bcutler@red-thread.com'},
+  {name:'Rajya Kolluri',email:'Rkolluri@red-thread.com'},
+  {name:'RPM',email:'Kcattanach@red-thread.com'},
+];
+const ALL_USERS=[
+  {name:'Keith Cattanach',email:'Kcattanach@red-thread.com'},
+  {name:'Quentin Hall',email:'QHall@red-thread.com'},
+  {name:'Sean Bucklin',email:'sbucklin@red-thread.com'},
+  {name:'Brad Cutler',email:'bcutler@red-thread.com'},
+  {name:'Rajya Kolluri',email:'Rkolluri@red-thread.com'},
+  {name:'RPM',email:'Kcattanach@red-thread.com'},
+  {name:'Jenny Lawson',email:'jlawson@red-thread.com'},
+  {name:'Ed Leahy',email:'eleahy@red-thread.com'},
+  {name:'Alexander Whiting',email:'awhiting@red-thread.com'},
+];
+const STATUSES=['New','Open','Ready to Test','Failed Retest','Closed','Archived'];
+
+function progEmail(n){const p=PROGS.find(p=>p.name===n);return p?p.email:'';}
+function initials(n){return(n||'').split(' ').map(w=>w[0]||'').join('').substring(0,2).toUpperCase()||'?';}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function scls(s){return{'New':'pn','Open':'po','Ready to Test':'pr','Failed Retest':'pf','Closed':'pc','Archived':'pa'}[s]||'pn';}
+
+let items=[],nextId=1,sortKey='id',sortDir=1,filtered=[];
+let currentUser={name:'',email:''};
+let whoCtx=null;
+
+const autoRules=[
+  {id:'r1',trigger:'Status → New',detail:'Notify logger via email',on:true,who:'logger'},
+  {id:'r2',trigger:'Status → Open',detail:'Notify logger via email',on:true,who:'logger'},
+  {id:'r3',trigger:'Status → Ready to Test',detail:'Notify programmer + logger',on:true,who:'both'},
+  {id:'r4',trigger:'Status → Failed Retest',detail:'Notify programmer + logger',on:true,who:'both'},
+  {id:'r5',trigger:'Status → Closed',detail:'Notify programmer + logger',on:true,who:'both'},
+  {id:'r6',trigger:'Status → Archived',detail:'Notify programmer via email',on:false,who:'programmer'},
+  {id:'r7',trigger:'New item created',detail:'Notify logger with full item details',on:true,who:'logger'},
+];
+
+function setCurrentUser(name,email){
+  currentUser={name,email};
+  refreshWhoBar();
+}
+
+function refreshWhoBar(){
+  const n=currentUser.name,e=currentUser.email;
+  const av=document.getElementById('form-av');
+  const wn=document.getElementById('form-who-name');
+  const we=document.getElementById('form-who-email');
+  if(av)av.textContent=n?initials(n):'?';
+  if(wn)wn.textContent=n||'—';
+  if(we)we.textContent=e||'';
+  const fn=document.getElementById('fn-logger-name');
+  const fe=document.getElementById('fn-logger-email');
+  if(fn)fn.textContent=n||'—';
+  if(fe)fe.textContent=e||'Select your identity above';
+}
+
+function onProgChange(){
+  const sel=document.getElementById('sf-programmer');
+  const el=document.getElementById('sf-progEmail');
+  const hl=document.getElementById('sf-progEmail-hint');
+  const box=document.getElementById('sf-progEmail-box');
+  if(!sel||!el)return;
+  const em=progEmail(sel.value);
+  el.value=em;
+  if(hl)hl.textContent=em?'Auto-filled from programmer selection':'';
+  if(box)box.classList.toggle('af-box',!!em);
+  const fn=document.getElementById('fn-prog-name');
+  const fe=document.getElementById('fn-prog-email');
+  if(fn)fn.textContent=sel.value||'—';
+  if(fe)fe.textContent=em||'Select a programmer first';
+}
+
+function seedData(){
+  const rows=[
+    {jobNum:'JOB-2024-031',jobName:'Northgate HVAC Retrofit',room:'Server Room 3B',programmer:'Keith Cattanach',progEmail:'Kcattanach@red-thread.com',loggedBy:'Sean Bucklin',loggedByEmail:'sbucklin@red-thread.com',description:'Replace VAV box actuators',expectedBehavior:'Actuators respond within 5s',actualBehavior:'Fault code 42',reproSteps:'1. Set SP to 72F\n2. Observe',link:'',due:'2025-02-14',status:'Open',progNotify:['Ready to Test','Failed Retest'],loggerNotify:['Ready to Test','Failed Retest','Closed']},
+    {jobNum:'JOB-2024-031',jobName:'Northgate HVAC Retrofit',room:'Floor 4 AHU',programmer:'Quentin Hall',progEmail:'QHall@red-thread.com',loggedBy:'Quentin Hall',loggedByEmail:'QHall@red-thread.com',description:'Re-balance exhaust fans',expectedBehavior:'CFM within ±5%',actualBehavior:'Fan at 60% max',reproSteps:'1. Command 100%\n2. Measure',link:'https://docs.example.com/22',due:'2025-02-10',status:'Ready to Test',progNotify:['Ready to Test','Closed'],loggerNotify:['Ready to Test','Failed Retest']},
+    {jobNum:'JOB-2024-028',jobName:'Riverside Office Complex',room:'Conf Room A',programmer:'Brad Cutler',progEmail:'bcutler@red-thread.com',loggedBy:'Jenny Lawson',loggedByEmail:'jlawson@red-thread.com',description:'Commission AHU-7 economizer',expectedBehavior:'Opens above 65°F OAT',actualBehavior:'Stays closed',reproSteps:'1. Raise OAT\n2. Check damper',link:'',due:'2025-02-20',status:'New',progNotify:['Ready to Test'],loggerNotify:['Ready to Test','Failed Retest','Closed']},
+    {jobNum:'JOB-2024-028',jobName:'Riverside Office Complex',room:'Lobby',programmer:'Sean Bucklin',progEmail:'sbucklin@red-thread.com',loggedBy:'Ed Leahy',loggedByEmail:'eleahy@red-thread.com',description:'Calibrate CO2 sensors',expectedBehavior:'Within 50ppm of reference',actualBehavior:'200ppm high',reproSteps:'1. Place reference\n2. Compare',link:'',due:'2025-01-30',status:'Closed',progNotify:['Closed'],loggerNotify:['Closed']},
+    {jobNum:'JOB-2024-019',jobName:'Metro Transit Hub',room:'Mech Room 1',programmer:'Rajya Kolluri',progEmail:'Rkolluri@red-thread.com',loggedBy:'Alexander Whiting',loggedByEmail:'awhiting@red-thread.com',description:'Fix BACnet fault on AHU-2',expectedBehavior:'Stable comms',actualBehavior:'Drops offline every 15 min',reproSteps:'1. Monitor\n2. Wait 15 min',link:'',due:'2025-02-08',status:'Failed Retest',progNotify:['Failed Retest'],loggerNotify:['Failed Retest','Ready to Test']},
+    {jobNum:'JOB-2024-019',jobName:'Metro Transit Hub',room:'Chiller Plant',programmer:'RPM',progEmail:'Kcattanach@red-thread.com',loggedBy:'Keith Cattanach',loggedByEmail:'Kcattanach@red-thread.com',description:'Verify chiller staging',expectedBehavior:'Stage 2 at 80% load',actualBehavior:'Starts at 65%',reproSteps:'1. Increase load\n2. Observe',link:'',due:'2025-02-18',status:'Open',progNotify:['Ready to Test'],loggerNotify:['Ready to Test','Failed Retest','Closed']},
+  ];
+  rows.forEach(r=>{r.id='PL-'+String(nextId++).padStart(4,'0');items.push(r);});
+}
+
+function switchView(v){
+  ['dash','form'].forEach(x=>{
+    document.getElementById('view-'+x).classList.toggle('active',x===v);
+    document.getElementById('nav-'+x).classList.toggle('on',x===v);
+  });
+  document.getElementById('dash-new-btn').style.display=v==='dash'?'':'none';
+  if(v==='form'){
+    if(!currentUser.name){promptWho('form');}else{refreshWhoBar();}
+  }
+}
+
+function switchFTab(tab){
+  ['details','behavior','notify'].forEach(t=>{
+    document.getElementById('fs-'+t).style.display=t===tab?'flex':'none';
+    document.getElementById('ft-'+t).classList.toggle('on',t===tab);
+  });
+  if(tab==='notify'){
+    refreshWhoBar();
+    const sel=document.getElementById('sf-programmer');
+    const fn=document.getElementById('fn-prog-name');
+    const fe=document.getElementById('fn-prog-email');
+    if(fn&&sel)fn.textContent=sel.value||'—';
+    if(fe&&sel)fe.textContent=progEmail(sel.value)||'Select a programmer first';
+  }
+}
+
+function promptWho(ctx){
+  whoCtx=ctx;
+  const btns=ALL_USERS.map(u=>`<button class="wb2" onclick="pickWho('${u.name}','${u.email}')"><span class="wn">${u.name}</span><span class="we">${u.email}</span></button>`).join('');
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="mh"><div class="mttl">Who are you?</div><div class="msub">Your name and email will be recorded as "Logged By" and used for notifications.</div></div>
+    <div class="mb">
+      <div class="wg">${btns}</div>
+      <div style="border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-top:2px">
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:7px;font-weight:500">Or enter your details</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <input id="cu-name" placeholder="Full name" style="padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)">
+          <input id="cu-email" placeholder="Email address" type="email" style="padding:7px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)">
+          <button class="btn p sm" style="align-self:flex-end" onclick="pickCustomWho()">Set</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modal-layer').classList.add('on');
+}
+
+function pickWho(name,email){
+  document.getElementById('modal-layer').classList.remove('on');
+  const ctx=whoCtx;whoCtx=null;
+  setCurrentUser(name,email);
+  if(ctx==='newitem'){
+    const av=document.getElementById('ni-who-av');
+    const nm=document.getElementById('ni-who-name');
+    const em=document.getElementById('ni-who-email');
+    if(av)av.textContent=initials(name);
+    if(nm)nm.textContent=name;
+    if(em)em.textContent=email;
+  }
+}
+function pickCustomWho(){
+  const name=(document.getElementById('cu-name').value||'').trim();
+  const email=(document.getElementById('cu-email').value||'').trim();
+  if(!name){alert('Please enter your name.');return;}
+  pickWho(name,email);
+}
+function closeModal(){document.getElementById('modal-layer').classList.remove('on');whoCtx=null;}
+
+function openNewItemModal(){
+  const sO=STATUSES.map(s=>`<option>${s}</option>`).join('');
+  const pO=`<option value="">— Select —</option>`+PROGS.map(p=>`<option>${p.name}</option>`).join('');
+  const who=currentUser;
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="mh" style="padding-bottom:10px"><div class="mttl">New Punchlist Item</div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 20px;background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary)">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary)">
+        <div class="av" id="ni-who-av">${who.name?initials(who.name):'?'}</div>
+        <div><div>Logging as <strong id="ni-who-name" style="color:var(--color-text-primary);font-weight:500">${esc(who.name)||'—'}</strong></div>
+        <div id="ni-who-email" style="font-size:10px;color:var(--color-text-tertiary)">${esc(who.email)}</div></div>
+      </div>
+      <button class="btn g sm" onclick="promptWho('newitem')">Change</button>
+    </div>
+    <div class="mb" style="max-height:380px;overflow-y:auto;padding-top:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Job Number<span class="req">*</span></label><input id="ni-jobNum" placeholder="JOB-2024-001" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)"></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Job Name<span class="req">*</span></label><input id="ni-jobName" placeholder="Project name" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)"></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Room Name</label><input id="ni-room" placeholder="Room or area" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)"></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Status</label><select id="ni-status" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)">${sO}</select></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Programmer<span class="req">*</span></label><select id="ni-programmer" onchange="onNIProgChange()" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)">${pO}</select></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Programmer Email</label><input id="ni-progEmail" placeholder="Auto-filled" readonly style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:13px;font-family:var(--font-sans);font-style:italic"></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Due Date</label><input id="ni-due" type="date" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)"></div>
+        <div></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Description</label><textarea id="ni-desc" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);min-height:55px;resize:vertical"></textarea></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Expected Behavior</label><textarea id="ni-expected" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);min-height:50px;resize:vertical"></textarea></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Actual Behavior</label><textarea id="ni-actual" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);min-height:50px;resize:vertical"></textarea></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Repro Steps</label><textarea id="ni-repro" style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans);min-height:50px;resize:vertical"></textarea></div>
+        <div class="fg" style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Link</label><input id="ni-link" placeholder="https://..." style="padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)"></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn sm" onclick="closeModal()">Cancel</button>
+      <button class="btn p sm" onclick="saveNewItem()">Create Item</button>
+    </div>`;
+  document.getElementById('modal-layer').classList.add('on');
+  if(!currentUser.name)setTimeout(()=>promptWho('newitem'),40);
+}
+
+function onNIProgChange(){
+  const sel=document.getElementById('ni-programmer');
+  const el=document.getElementById('ni-progEmail');
+  if(sel&&el)el.value=progEmail(sel.value);
+}
+
+function saveNewItem(){
+  const jobNum=(document.getElementById('ni-jobNum').value||'').trim();
+  const jobName=(document.getElementById('ni-jobName').value||'').trim();
+  const programmer=document.getElementById('ni-programmer').value;
+  if(!jobNum||!jobName){alert('Job Number and Job Name are required.');return;}
+  if(!programmer){alert('Please select a Programmer.');return;}
+  if(!currentUser.name){alert('Please identify who is logging this item.');promptWho('newitem');return;}
+  const it={
+    id:'PL-'+String(nextId++).padStart(4,'0'),
+    jobNum,jobName,
+    room:(document.getElementById('ni-room').value||'').trim(),
+    programmer,progEmail:progEmail(programmer),
+    loggedBy:currentUser.name,loggedByEmail:currentUser.email,
+    status:document.getElementById('ni-status').value,
+    due:document.getElementById('ni-due').value,
+    description:(document.getElementById('ni-desc').value||'').trim(),
+    expectedBehavior:(document.getElementById('ni-expected').value||'').trim(),
+    actualBehavior:(document.getElementById('ni-actual').value||'').trim(),
+    reproSteps:(document.getElementById('ni-repro').value||'').trim(),
+    link:(document.getElementById('ni-link').value||'').trim(),
+    progNotify:['Ready to Test','Failed Retest','Closed'],
+    loggerNotify:['Ready to Test','Failed Retest','Closed'],
+  };
+  items.push(it);
+  triggerNotifs(it,'__new__');
+  closeModal();applyFilters();updateLoggedDrop();
+  showToast('Item '+it.id+' created.\nLogger: '+it.loggedByEmail+'\nProgrammer: '+it.progEmail);
+}
+
+function clearSF(){
+  ['sf-jobNum','sf-jobName','sf-room','sf-desc','sf-link','sf-expected','sf-actual','sf-repro'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  const ss=document.getElementById('sf-status');if(ss)ss.value='New';
+  const sp=document.getElementById('sf-programmer');if(sp)sp.value='';
+  const sd=document.getElementById('sf-due');if(sd)sd.value='';
+  const pe=document.getElementById('sf-progEmail');if(pe)pe.value='';
+  const ph=document.getElementById('sf-progEmail-hint');if(ph)ph.textContent='';
+  document.getElementById('form-suc').classList.remove('on');
+}
+
+function submitSF(){
+  const jobNum=(document.getElementById('sf-jobNum').value||'').trim();
+  const jobName=(document.getElementById('sf-jobName').value||'').trim();
+  const programmer=document.getElementById('sf-programmer').value;
+  if(!jobNum||!jobName){alert('Job Number and Job Name are required.');return;}
+  if(!programmer){alert('Please select a Programmer.');return;}
+  if(!currentUser.name){alert('Please identify who is logging this item.');promptWho('form');return;}
+  const pn=[...document.querySelectorAll('#sf-pn input:checked')].map(c=>c.value);
+  const ln=[...document.querySelectorAll('#sf-ln input:checked')].map(c=>c.value);
+  const it={
+    id:'PL-'+String(nextId++).padStart(4,'0'),
+    jobNum,jobName,
+    room:(document.getElementById('sf-room').value||'').trim(),
+    programmer,progEmail:progEmail(programmer),
+    loggedBy:currentUser.name,loggedByEmail:currentUser.email,
+    status:document.getElementById('sf-status').value,
+    due:document.getElementById('sf-due').value,
+    description:(document.getElementById('sf-desc').value||'').trim(),
+    expectedBehavior:(document.getElementById('sf-expected').value||'').trim(),
+    actualBehavior:(document.getElementById('sf-actual').value||'').trim(),
+    reproSteps:(document.getElementById('sf-repro').value||'').trim(),
+    link:(document.getElementById('sf-link').value||'').trim(),
+    progNotify:pn,loggerNotify:ln,
+  };
+  items.push(it);
+  triggerNotifs(it,'__new__');
+  applyFilters();updateLoggedDrop();
+  document.getElementById('form-suc-id').textContent=it.id;
+  document.getElementById('form-suc').classList.add('on');
+  clearSF();
+  setTimeout(()=>document.getElementById('form-suc').classList.remove('on'),5000);
+}
+
+function render(){
+  const body=document.getElementById('tbl-body');
+  if(!filtered.length){body.innerHTML=`<tr><td colspan="9" class="mt">No items match the current filters.</td></tr>`;updateCounts();return;}
+  body.innerHTML=filtered.map(item=>{
+    if(item._editing)return renderEdit(item);
+    const lnk=item.link?`<a href="${esc(item.link)}" style="color:var(--ac);font-size:11px;text-decoration:none">link</a> `:'';
+    return `<tr>
+      <td><span class="idt">${item.id}</span></td>
+      <td title="${esc(item.jobNum)}">${esc(item.jobNum)}</td>
+      <td title="${esc(item.jobName)}">${esc(item.jobName)}</td>
+      <td title="${esc(item.room)}">${esc(item.room)}</td>
+      <td title="${esc(item.programmer)} — ${esc(item.progEmail)}">${esc(item.programmer)}</td>
+      <td title="${esc(item.loggedBy)} — ${esc(item.loggedByEmail)}">${esc(item.loggedBy)}</td>
+      <td><span class="pill ${scls(item.status)}">${esc(item.status)}</span></td>
+      <td style="font-size:11px;color:var(--color-text-secondary)">${item.due||'—'}</td>
+      <td style="white-space:nowrap">${lnk}<button class="ab" onclick="startEdit('${item.id}')" title="Edit inline">✎</button><button class="ab" onclick="openEditModal('${item.id}')" title="Full edit">☰</button><button class="ab" onclick="delItem('${item.id}')" title="Delete">✕</button></td>
+    </tr>`;
+  }).join('');
+  updateCounts();
+}
+
+function renderEdit(item){
+  const sO=STATUSES.map(s=>`<option${s===item.status?' selected':''}>${s}</option>`).join('');
+  const pO=`<option value="">—</option>`+PROGS.map(p=>`<option${p.name===item.programmer?' selected':''}>${p.name}</option>`).join('');
+  return `<tr class="ed">
+    <td><span class="idt">${item.id}</span></td>
+    <td><input class="ii" value="${esc(item.jobNum)}" id="ie-jn"></td>
+    <td><input class="ii" value="${esc(item.jobName)}" id="ie-jnm"></td>
+    <td><input class="ii" value="${esc(item.room)}" id="ie-rm"></td>
+    <td><select class="ii" id="ie-prog" onchange="document.getElementById('ie-prog').title=progEmail(this.value)">${pO}</select></td>
+    <td><input class="ii" value="${esc(item.loggedBy)}" readonly style="color:var(--color-text-secondary);font-size:10px"></td>
+    <td><select class="ii" id="ie-status">${sO}</select></td>
+    <td><input class="ii" type="date" value="${item.due||''}" id="ie-due"></td>
+    <td style="white-space:nowrap"><button class="ab" onclick="saveInline('${item.id}')">✔</button><button class="ab" onclick="cancelEdit('${item.id}')">✕</button></td>
+  </tr>`;
+}
+
+function startEdit(id){items.forEach(i=>i._editing=false);const it=items.find(i=>i.id===id);if(it)it._editing=true;applyFilters();}
+function cancelEdit(id){const it=items.find(i=>i.id===id);if(it)it._editing=false;applyFilters();}
+function saveInline(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const ns=document.getElementById('ie-status').value,os=it.status;
+  const prog=document.getElementById('ie-prog').value;
+  it.jobNum=document.getElementById('ie-jn').value;
+  it.jobName=document.getElementById('ie-jnm').value;
+  it.room=document.getElementById('ie-rm').value;
+  it.programmer=prog;it.progEmail=progEmail(prog)||it.progEmail;
+  it.status=ns;it.due=document.getElementById('ie-due').value;
+  it._editing=false;
+  if(ns!==os)triggerNotifs(it,ns);
+  applyFilters();updateLoggedDrop();
+}
+function delItem(id){if(confirm('Delete this item?')){items=items.filter(i=>i.id!==id);applyFilters();updateLoggedDrop();}}
+
+function sortBy(key){
+  document.querySelectorAll('th').forEach(t=>t.classList.remove('asc','desc'));
+  sortDir=sortKey===key?sortDir*-1:1;sortKey=key;
+  const th=document.getElementById('th-'+key);if(th)th.classList.add(sortDir===1?'asc':'desc');
+  applyFilters();
+}
+function applyFilters(){
+  const s=(document.getElementById('f-search').value||'').toLowerCase();
+  const fs=document.getElementById('f-status').value;
+  const fp=document.getElementById('f-prog').value;
+  const fl=document.getElementById('f-logged').value;
+  const fj=(document.getElementById('f-job').value||'').toLowerCase();
+  filtered=items.filter(i=>{
+    if(fs&&i.status!==fs)return false;
+    if(fp&&i.programmer!==fp)return false;
+    if(fl&&i.loggedBy!==fl)return false;
+    if(fj&&!i.jobNum.toLowerCase().includes(fj)&&!i.jobName.toLowerCase().includes(fj)&&!(i.room||'').toLowerCase().includes(fj))return false;
+    if(s&&!JSON.stringify(i).toLowerCase().includes(s))return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{const av=a[sortKey]||'';const bv=b[sortKey]||'';return av<bv?-sortDir:av>bv?sortDir:0;});
+  render();
+}
+function updateCounts(){
+  document.getElementById('cnt-new').textContent=items.filter(i=>i.status==='New').length;
+  document.getElementById('cnt-open').textContent=items.filter(i=>i.status==='Open').length;
+  document.getElementById('cnt-rtt').textContent=items.filter(i=>i.status==='Ready to Test').length;
+  document.getElementById('cnt-fr').textContent=items.filter(i=>i.status==='Failed Retest').length;
+  document.getElementById('cnt-cls').textContent=items.filter(i=>i.status==='Closed').length;
+  document.getElementById('cnt-tot').textContent=items.length;
+  document.getElementById('badge').textContent=items.length+' item'+(items.length!==1?'s':'');
+}
+function updateLoggedDrop(){
+  const sel=document.getElementById('f-logged'),cur=sel.value;
+  const ls=[...new Set(items.map(i=>i.loggedBy).filter(Boolean))].sort();
+  sel.innerHTML='<option value="">All</option>'+ls.map(l=>`<option${l===cur?' selected':''}>${l}</option>`).join('');
+}
+function triggerNotifs(item,ns){
+  const msgs=[];
+  if(ns==='__new__'){
+    if(autoRules.find(r=>r.id==='r7'&&r.on)&&item.loggedByEmail)
+      msgs.push('Email to '+item.loggedByEmail+' ('+item.loggedBy+') — New item: '+item.id);
+  } else {
+    if((item.progNotify||[]).includes(ns)&&item.progEmail)
+      msgs.push('Email to '+item.progEmail+' ('+item.programmer+') — Status → '+ns);
+    if((item.loggerNotify||[]).includes(ns)&&item.loggedByEmail&&item.loggedByEmail!==item.progEmail)
+      msgs.push('Email to '+item.loggedByEmail+' ('+item.loggedBy+') — Status → '+ns);
+    else if((item.loggerNotify||[]).includes(ns)&&item.loggedByEmail&&item.loggedByEmail===item.progEmail)
+      msgs.push('(Logger = Programmer — single email to '+item.loggedByEmail+')');
+  }
+  if(msgs.length)showToast(msgs.join('\n'));
+}
+function showToast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:20px;right:20px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;max-width:320px;z-index:400;white-space:pre-line;line-height:1.6';document.body.appendChild(t);}
+  t.innerHTML='<div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;text-transform:uppercase;letter-spacing:.4px">Automation triggered</div>'+esc(msg);
+  t.style.display='block';clearTimeout(t._to);t._to=setTimeout(()=>t.style.display='none',5500);
+}
+function openAutoModal(){
+  const rules=autoRules.map(r=>`<div class="ar">
+    <div class="art"><div class="trg">${r.trigger}</div><div class="det">${r.detail}</div></div>
+    <span class="ntg">${r.who}</span>
+    <div class="tgl ${r.on?'on':''}" onclick="toggleRule('${r.id}',this)"><div class="tk"></div></div>
+  </div>`).join('');
+  document.getElementById('auto-inner').innerHTML=`
+    <div class="mh"><div class="mttl">Automation Rules</div><div class="msub">Notifications go to the programmer and the person who logged the item.</div></div>
+    <div class="mb"><div style="display:flex;flex-direction:column;gap:7px">${rules}</div>
+      <div style="border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;margin-top:4px">
+        <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:7px">Email delivery</div>
+        <select style="width:100%;padding:6px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:12px;font-family:var(--font-sans)">
+          <option>Gmail (OAuth)</option><option>Outlook / Office 365</option><option>SendGrid</option><option>SMTP (custom)</option>
+        </select>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn sm" onclick="closeAutoModal()">Cancel</button>
+      <button class="btn p sm" onclick="saveAutos()">Save Rules</button>
+    </div>`;
+  document.getElementById('auto-layer').classList.add('on');
+}
+function closeAutoModal(){document.getElementById('auto-layer').classList.remove('on');}
+function toggleRule(id,el){const r=autoRules.find(r=>r.id===id);if(r){r.on=!r.on;el.classList.toggle('on',r.on);}}
+function saveAutos(){closeAutoModal();showToast('Automation rules saved.');}
+
+function openEditModal(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const v=f=>esc(it[f]||'');
+  const sO=STATUSES.map(s=>`<option${s===it.status?' selected':''}>${s}</option>`).join('');
+  const pO=`<option value="">—</option>`+PROGS.map(p=>`<option${p.name===it.programmer?' selected':''}>${p.name}</option>`).join('');
+  const pN=it.progNotify||[];const lN=it.loggerNotify||[];
+  const pNO=STATUSES.map(s=>`<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:400"><input type="checkbox" class="epn" value="${s}"${pN.includes(s)?' checked':''}> ${s}</label>`).join('');
+  const lNO=STATUSES.map(s=>`<label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:400"><input type="checkbox" class="eln" value="${s}"${lN.includes(s)?' checked':''}> ${s}</label>`).join('');
+  const inp=`padding:6px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-primary);font-size:13px;font-family:var(--font-sans)`;
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="mh"><div class="mttl">Edit — ${it.id}</div></div>
+    <div class="mb" style="max-height:430px;overflow-y:auto">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Job Number</label><input id="em-jn" value="${v('jobNum')}" style="${inp}"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Job Name</label><input id="em-jnm" value="${v('jobName')}" style="${inp}"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Room Name</label><input id="em-rm" value="${v('room')}" style="${inp}"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Status</label><select id="em-status" style="${inp}">${sO}</select></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Programmer</label><select id="em-prog" onchange="onEMProgChange()" style="${inp}">${pO}</select></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Programmer Email</label><input id="em-progEmail" value="${v('progEmail')}" readonly style="${inp};color:var(--color-text-secondary);font-style:italic"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Due Date</label><input id="em-due" type="date" value="${v('due')}" style="${inp}"></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Logged By</label><input value="${v('loggedBy')} — ${v('loggedByEmail')}" readonly style="${inp};color:var(--color-text-secondary);font-size:11px"></div>
+        <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Description</label><textarea id="em-desc" style="${inp};min-height:55px;resize:vertical">${v('description')}</textarea></div>
+        <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Link</label><input id="em-link" value="${v('link')}" style="${inp}"></div>
+        <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Expected Behavior</label><textarea id="em-exp" style="${inp};min-height:50px;resize:vertical">${v('expectedBehavior')}</textarea></div>
+        <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Actual Behavior</label><textarea id="em-act" style="${inp};min-height:50px;resize:vertical">${v('actualBehavior')}</textarea></div>
+        <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Repro Steps</label><textarea id="em-rep" style="${inp};min-height:50px;resize:vertical">${v('reproSteps')}</textarea></div>
+        <div style="display:flex;flex-direction:column;gap:5px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Notify Programmer on</label><div style="display:flex;flex-direction:column;gap:5px;margin-top:2px">${pNO}</div></div>
+        <div style="display:flex;flex-direction:column;gap:5px;grid-column:1/-1"><label style="font-size:11px;color:var(--color-text-secondary);font-weight:500">Notify Logger on</label><div style="display:flex;flex-direction:column;gap:5px;margin-top:2px">${lNO}</div></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn sm" onclick="closeModal()">Cancel</button>
+      <button class="btn p sm" onclick="saveEditModal('${id}')">Save Changes</button>
+    </div>`;
+  document.getElementById('modal-layer').classList.add('on');
+}
+function onEMProgChange(){
+  const sel=document.getElementById('em-prog');
+  const el=document.getElementById('em-progEmail');
+  if(sel&&el)el.value=progEmail(sel.value);
+}
+function saveEditModal(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const ns=document.getElementById('em-status').value,os=it.status;
+  const prog=document.getElementById('em-prog').value;
+  it.jobNum=document.getElementById('em-jn').value;
+  it.jobName=document.getElementById('em-jnm').value;
+  it.room=document.getElementById('em-rm').value;
+  it.programmer=prog;it.progEmail=progEmail(prog)||it.progEmail;
+  it.status=ns;it.due=document.getElementById('em-due').value;
+  it.description=document.getElementById('em-desc').value;
+  it.link=document.getElementById('em-link').value;
+  it.expectedBehavior=document.getElementById('em-exp').value;
+  it.actualBehavior=document.getElementById('em-act').value;
+  it.reproSteps=document.getElementById('em-rep').value;
+  it.progNotify=[...document.querySelectorAll('.epn:checked')].map(c=>c.value);
+  it.loggerNotify=[...document.querySelectorAll('.eln:checked')].map(c=>c.value);
+  if(ns!==os)triggerNotifs(it,ns);
+  closeModal();applyFilters();updateLoggedDrop();
+}
+function exportCSV(){
+  const cols=['id','jobNum','jobName','room','programmer','progEmail','loggedBy','loggedByEmail','status','due','description','expectedBehavior','actualBehavior','reproSteps','link'];
+  const csv=[cols.join(','),...items.map(i=>cols.map(c=>`"${(i[c]||'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='punchlist.csv';a.click();
+}
+seedData();updateLoggedDrop();applyFilters();
+document.getElementById('th-id').classList.add('asc');
+</script>
